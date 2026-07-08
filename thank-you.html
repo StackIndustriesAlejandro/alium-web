@@ -1,0 +1,25 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><title>Thank You | ALIUM</title><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Thank you for contacting ALIUM. Our team will respond within a few business days."><link rel="canonical" href="https://alium.grp-x.com/thank-you"><meta name="robots" content="noindex, follow"><meta property="og:type" content="website"><meta property="og:site_name" content="ALIUM"><meta property="og:title" content="Thank You | ALIUM"><meta property="og:description" content="Thank you for contacting ALIUM. Our team will respond within a few business days."><meta name="twitter:card" content="summary"><link rel="stylesheet" href="alium.css"><style>.ty{min-height:calc(100vh - 74px);display:flex;align-items:center;justify-content:center;text-align:center;padding:60px 32px;background:var(--bone)}.ty-card{max-width:560px}.ty-badge{width:88px;height:88px;border-radius:50%;background:var(--gold-bone);border:1px solid var(--gold-soft);display:flex;align-items:center;justify-content:center;margin:0 auto 28px}.ty-badge .material-symbols-outlined{font-size:48px;color:var(--gold)}.ty h1{margin-bottom:16px}.ty p{margin:0 auto 32px;max-width:460px}</style>
+</head>
+<body>
+<nav class="nav"><div class="nav-in"><a class="nav-brand" href="/"><img src="img/logo-alium.png" alt="ALIUM" class="nav-logo-img"></a><div class="nav-links" ><a href="/" data-key="home">Home</a><div class="nav-item"><a href="/products" data-key="products">Products<span class="material-symbols-outlined caret">expand_more</span></a><div class="nav-dropdown"><a href="/gvl">GVL — Overhead Cranes</a><a href="/bcj">BCJ — Jib Cranes</a><a href="/contact">ACC — Accessories</a></div></div><a href="/why-alium" data-key="why">Why ALIUM</a><a href="/distributors" data-key="distributors">Distributors</a><a href="/contact" data-key="contact">Contact</a></div><a class="btn btn-gold" href="/distributors">Become a Distributor</a><button class="nav-toggle" onclick="toggleMenu(this)" aria-label="Menu"><span class="material-symbols-outlined">menu</span></button></div><div class="mobile-menu" id="mobileMenu"><a href="/" data-key="home">Home</a><div class="mobile-drop"><button type="button" class="mobile-drop-trigger" data-key="products" aria-expanded="false" onclick="toggleSub(this)">Products<span class="material-symbols-outlined">expand_more</span></button><div class="mobile-submenu"><a href="/gvl">GVL — Overhead Cranes</a><a href="/bcj">BCJ — Jib Cranes</a><a href="/contact">ACC — Accessories</a></div></div><a href="/why-alium" data-key="why">Why ALIUM</a><a href="/distributors" data-key="distributors">Distributors</a><a href="/contact" data-key="contact">Contact</a><a href="/distributors" class="gold-txt" style="font-weight:600">Become a Distributor →</a></div></nav>
+<main><div class="ty"><div class="ty-card"><div class="ty-badge"><span class="material-symbols-outlined">check</span></div><h1 class="h1">Thank you</h1><p class="lead">We've received your request. Our team will contact you within a few business days.</p><a class="btn btn-gold btn-lg" href="/"><span class="material-symbols-outlined">arrow_back</span>Back to Home</a></div></div></main>
+<footer class="footer"><div class="footer-top"><div><img src="img/logo-alium.png" alt="ALIUM" class="footer-logo-img"><p class="footer-line" style="margin:20px 0 0;max-width:280px;line-height:1.6">One Sun Plaza, 100 Sun Ave NE #650,<br>Albuquerque, NM 87109, USA</p><p class="footer-markets" style="margin:16px 0 0">Markets: <b>Mexico · Colombia · Peru · Chile · Brazil</b></p><p class="footer-line" style="margin:10px 0 0">Certifications: <b style="color:#e9c04a">ASME / ANSI</b></p></div><div><h4>Company</h4><ul class="footer-list"><li><a href="/">Home</a></li><li><a href="/products">Products</a></li><li><a href="/why-alium">Why ALIUM</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul></div><div><h4>Distributors</h4><ul class="footer-list"><li><a href="/distributors">AAD Program</a></li><li><a href="/products">Product Lines</a></li><li><a href="/contact">Request Information</a></li><li><a href="/privacy-notice">Privacy Notice</a></li></ul></div></div><div class="footer-disclaimer">ALIUM distributes exclusively through Authorized ALIUM Dealers (AAD) — we do not sell directly to end clients.</div><div class="footer-bar"><span class="copy">© 2026 ALIUM LLC. All rights reserved.</span><a class="copy" href="/privacy-notice" style="color:rgba(255,255,255,.7)">Privacy Notice</a></div></footer>
+<script>
+function toggleMenu(btn){
+  var m=document.getElementById('mobileMenu');
+  var open=m.classList.toggle('open');
+  var ic=btn.querySelector('.material-symbols-outlined');
+  if(ic) ic.textContent = open ? 'close' : 'menu';
+  btn.setAttribute('aria-expanded', open);
+}
+function toggleSub(btn){
+  var drop=btn.closest('.mobile-drop');
+  var open=drop.classList.toggle('open');
+  btn.setAttribute('aria-expanded', open);
+}
+</script>
+</body>
+</html>
