@@ -30,10 +30,16 @@ def head(L, slug, title, desc, og="og-alium-aluminum-overhead-crane.jpg"):
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#0F2237">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="/alium.css?v=4"><script type="application/ld+json">{json.dumps(ld)}</script></head><body>'''
+<link rel="stylesheet" href="/alium.css?v=5"><script type="application/ld+json">{json.dumps(ld)}</script></head><body>'''
 
 def header(L, slug):
-    nav = "".join(f'<a href="{href(s,L)}"{" aria-current=page" if s==slug else ""}>{tx(t,L)}</a>' for s, t in NAV)
+    def item(s, t):
+        a = f'<a href="{href(s,L)}"{" aria-current=page" if s==slug or (s=="products" and slug in ("gvl","pea","bcj","accessories")) else ""}>{tx(t,L)}</a>'
+        if s != "products": return a
+        sub = "".join(f'<a href="{href(k,L)}"{" aria-current=page" if k==slug else ""}><b>{tx(n,L)}</b><span>{tx(d,L)}</span></a>' for k, _, n, d, *_ in LINES)
+        sub += f'<a class="all" href="{href("products",L)}">{tx(T("All products →","Todos los productos →"),L)}</a>'
+        return f'<div class="dd">{a}<div class="ddm">{sub}</div></div>'
+    nav = "".join(item(s, t) for s, t in NAV)
     other = "en" if L == "es" else "es"
     lang = (f'<a href="{href(slug,"en")}" hreflang="en" lang="en">EN</a> <span aria-hidden="true">|</span> ES' if L == "es"
             else f'EN <span aria-hidden="true">|</span> <a href="{href(slug,"es")}" hreflang="es" lang="es">ES</a>')
