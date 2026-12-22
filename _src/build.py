@@ -30,7 +30,7 @@ def head(L, slug, title, desc, og="og-alium-aluminum-overhead-crane.jpg"):
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#0F2237">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="/alium.css?v=3"><script type="application/ld+json">{json.dumps(ld)}</script></head><body>'''
+<link rel="stylesheet" href="/alium.css?v=4"><script type="application/ld+json">{json.dumps(ld)}</script></head><body>'''
 
 def header(L, slug):
     nav = "".join(f'<a href="{href(s,L)}"{" aria-current=page" if s==slug else ""}>{tx(t,L)}</a>' for s, t in NAV)
@@ -57,7 +57,7 @@ def footer(L):
 
 def hero(L, k, h1, lead, img, btns, sub=False):
     b = "".join(f'<a class="btn {c}" href="{u}">{tx(lbl,L)}{ARROW if c=="btn-g" else ""}</a>' for lbl, u, c in btns)
-    return f'''<section class="hero{' sub' if sub else ''}"><img class="ph" src="/img/{img}" alt="" fetchpriority="high"><div class="sh"></div><div class="st" aria-hidden="true"></div>
+    return f'''<section class="hero{' sub' if sub else ''}"><div class="sh"></div><div class="pw" aria-hidden="true"><img class="ph" src="/img/{img}" alt="" fetchpriority="high"><i class="pf"></i></div>
 <div class="w"><div class="in"><p class="k">{tx(k,L)}</p><h1 style="margin-top:14px">{tx(h1,L)}</h1><p class="lead">{tx(lead,L)}</p>{f'<div class="btns">{b}</div>' if b else ''}</div></div></section>'''
 
 def sec_head(L, k, h, lead=None):
@@ -69,12 +69,20 @@ def table(L, cols, rows, note=None):
     return f'<div class="tw"><table><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>' + (f'<p class="note">{tx(note,L)}</p>' if note else "")
 
 def tcards(L, items, cls="g3"):
-    return f'<div class="grid {cls}">' + "".join(f'<div class="tc">{f"<span class=tag>{tx(tag,L)}</span>" if tag else ""}<h3>{tx(h,L)}</h3><p>{tx(p,L)}</p></div>' for tag, h, p in items) + "</div>"
+    out = []
+    for it in items:
+        tag, h, p = it[:3]; img = it[3] if len(it) > 3 else None
+        im = f'<div class="ci"><img src="/img/cat/{img}.jpg" alt="{html.escape(tx(h,L))}" loading="lazy" width="800" height="600"></div>' if img else ""
+        out.append(f'<div class="tc{" wi" if img else ""}">{im}<div class="cb">{f"<span class=tag>{tx(tag,L)}</span>" if tag else ""}<h3>{tx(h,L)}</h3><p>{tx(p,L)}</p></div></div>')
+    return f'<div class="grid {cls}">' + "".join(out) + "</div>"
 
 # ------------------------------------------------------------------ datos de producto (catálogo de proveedor, sin códigos de fábrica)
 PROFILES = [("S", 250, 2.4, 105, 5.4, "233 / 209", "42 / 44"), ("M", 500, 2.7, 140, 7.7, "600 / 330", "85 / 67"),
             ("L", 750, 3.2, 180, 8.5, "1,206 / 432", "133 / 86"), ("XL", 1200, 3.2, 220, 10.2, "2,195 / 518", "197 / 104"),
             ("XXL", 2000, 4.0, 260, 16.5, "5,403 / 863", "400 / 173")]
+
+def gallery(L, items, cls="g4"):
+    return f'<div class="grid {cls} gal">' + "".join(f'<figure><div class="ci"><img src="/img/cat/{img}.jpg" alt="{html.escape(tx(cap,L))}" loading="lazy" width="800" height="600"></div><figcaption>{tx(cap,L)}</figcaption></figure>' for cap, img in items) + "</div>"
 
 def profile_svg(sm=False):
     out = []
@@ -87,7 +95,7 @@ def profile_svg(sm=False):
 
 LINES = [
  ("gvl", "01", T("GVL overhead cranes", "GVL grúas viajeras"), T("Single and double girder, monorail and curved track systems up to 2,000 kg.", "Monopuente, bipuente, monorriel y riel curvo hasta 2,000 kg."), "gvl-system.jpg", True),
- ("pea", "02", T("PEA track profiles", "PEA perfiles de riel"), T("Five anodized aluminum profiles, S to XXL, 250 to 2,000 kg.", "Cinco perfiles de aluminio anodizado, de S a XXL, de 250 a 2,000 kg."), None, False),
+ ("pea", "02", T("PEA track profiles", "PEA perfiles de riel"), T("Five anodized aluminum profiles, S to XXL, 250 to 2,000 kg.", "Cinco perfiles de aluminio anodizado, de S a XXL, de 250 a 2,000 kg."), "cat/pea-family.jpg", True),
  ("bcj", "03", T("BCJ jib cranes", "BCJ grúas giratorias"), T("Column and wall jib cranes from 80 to 500 kg, arms of 2 to 5 m.", "Grúas giratorias de columna y de muro de 80 a 500 kg, brazos de 2 a 5 m."), "bcj-jib.jpg", False),
  ("accessories", "04", T("Accessories", "Accesorios"), T("Trolleys, suspensions, stops, power supply, drives and mobile gantries.", "Carros, suspensiones, topes, alimentación eléctrica, motorización y pórticos móviles."), "acc-gantry.jpg", False),
 ]
@@ -95,7 +103,7 @@ LINES = [
 def product_cards(L):
     out = []
     for slug, n, name, d, img, cover in LINES:
-        im = f'<img src="/img/{img}" alt="{tx(name,L)}" loading="lazy"{" class=cv" if cover else ""}>' if img else f'<div style="transform:scale(.7)">{profile_svg(True)}</div>'
+        im = f'<img src="/img/{img}" alt="{tx(name,L)}" loading="lazy"{" class=cv" if cover else ""}>'
         out.append(f'<a class="pc" href="{href(slug,L)}"><div class="im">{im}</div><div class="bd"><div class="n">{n}</div><h3>{tx(name,L)}</h3><p>{tx(d,L)}</p><span class="go">{tx(T("View line","Ver línea"),L)} →</span></div></a>')
     return '<div class="grid g4">' + "".join(out) + "</div>"
 
@@ -119,14 +127,14 @@ rs.innerHTML=h;sm.textContent=ok.length?(ok.length+(L=='es'?' perfiles cumplen':
 ld.addEventListener('change',go);sp.addEventListener('change',go);go();}})();</script>'''
 
 CONFIGS = [
- (T("Monorail","Monorriel"), T("Straight single track for linear handling between stations.","Riel sencillo recto para mover carga en línea entre estaciones.")),
- (T("Curved track","Riel curvo"), T("Curves of 2,000 mm standard radius; minimum 1,000 mm (S), 1,500 mm (M) and 2,000 mm (L).","Curvas con radio estándar de 2,000 mm; mínimo 1,000 mm (S), 1,500 mm (M) y 2,000 mm (L).")),
- (T("Double track","Doble riel"), T("Two parallel tracks for wide or long loads.","Dos rieles paralelos para cargas anchas o largas.")),
- (T("Single girder crane","Grúa monopuente"), T("Bridge on two runways to cover a full rectangular area.","Puente sobre dos rieles de rodamiento para cubrir un área rectangular.")),
- (T("Single girder, elevated","Monopuente elevada"), T("Elevating module gains hook height where the building is low.","Módulo elevador que gana altura de gancho donde la nave es baja.")),
- (T("Telescopic single girder","Monopuente telescópica"), T("Extending bridge reaches beyond the runways to serve machines.","Puente extensible que sale de los rieles para alcanzar máquinas.")),
- (T("Double girder crane","Grúa bipuente"), T("Two bridge beams joined by connectors for heavier loads.","Dos vigas puente unidas con conectores para cargas mayores.")),
- (T("Double girder, elevated","Bipuente elevada"), T("Double girder with lifters for maximum hook height.","Bipuente con elevadores para máxima altura de gancho.")),
+ (T("Monorail","Monorriel"), T("Straight single track for linear handling between stations.","Riel sencillo recto para mover carga en línea entre estaciones."), "cfg-monorail"),
+ (T("Curved track","Riel curvo"), T("Curves of 2,000 mm standard radius; minimum 1,000 mm (S), 1,500 mm (M) and 2,000 mm (L).","Curvas con radio estándar de 2,000 mm; mínimo 1,000 mm (S), 1,500 mm (M) y 2,000 mm (L)."), "cfg-curved"),
+ (T("Double track","Doble riel"), T("Two parallel tracks for wide or long loads.","Dos rieles paralelos para cargas anchas o largas."), "cfg-double-track"),
+ (T("Single girder crane","Grúa monopuente"), T("Bridge on two runways to cover a full rectangular area.","Puente sobre dos rieles de rodamiento para cubrir un área rectangular."), "cfg-single-girder"),
+ (T("Single girder, elevated","Monopuente elevada"), T("Elevating module gains hook height where the building is low.","Módulo elevador que gana altura de gancho donde la nave es baja."), "cfg-single-girder-elevated"),
+ (T("Telescopic single girder","Monopuente telescópica"), T("Extending bridge reaches beyond the runways to serve machines.","Puente extensible que sale de los rieles para alcanzar máquinas."), "cfg-telescopic"),
+ (T("Double girder crane","Grúa bipuente"), T("Two bridge beams joined by connectors for heavier loads.","Dos vigas puente unidas con conectores para cargas mayores."), "cfg-double-girder"),
+ (T("Double girder, elevated","Bipuente elevada"), T("Double girder with lifters for maximum hook height.","Bipuente con elevadores para máxima altura de gancho."), "cfg-double-girder-elevated"),
 ]
 COMPONENTS = [
  (T("Track profile","Perfil de riel"), "PEA S–XXL"), (T("Suspensions","Suspensiones"), T("Rigid · flexible · short","Rígida · flexible · corta")),
@@ -198,7 +206,7 @@ def page(L, slug):
         body += f'<section class="bg2"><div class="w">{sec_head(L, T("Quick selector","Selector rápido"), T("Which track profile do you need?","¿Qué perfil de riel necesitas?"), T("Choose the load and the distance between suspension points. We show the profiles that fit.","Elige la carga y la distancia entre puntos de suspensión. Te mostramos los perfiles que cumplen."))}{selector(L)}</div></section>'
         body += f'''<section><div class="w split"><div>{sec_head(L, T("A complete system","Un sistema completo"), T("Every part from one supplier","Todas las piezas de un solo proveedor"), T("Each system is quoted complete: track, suspensions, trolleys, stops, power supply and hoist, so it arrives ready to install.","Cada sistema se cotiza completo: riel, suspensiones, carros, topes, alimentación y polipasto, para que llegue listo para instalar."))}{comp_list(L)}</div>
 <img src="/img/support-structure.jpg" alt="{t('ALIUM overhead crane on a free-standing support structure','Grúa ALIUM sobre estructura autoportante')}" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover"></div></section>'''
-        body += f'<section class="dark"><div class="w">{sec_head(L, T("Configurations","Configuraciones"), T("A layout for every workstation","Una configuración para cada estación"))}{tcards(L, [(None,a,b) for a,b in CONFIGS], "g4")}</div></section>'
+        body += f'<section class="dark"><div class="w">{sec_head(L, T("Configurations","Configuraciones"), T("A layout for every workstation","Una configuración para cada estación"))}{tcards(L, [(None,a,b,c) for a,b,c in CONFIGS], "g4")}</div></section>'
         body += f'<section><div class="w">{sec_head(L, T("Applications","Aplicaciones"), T("Where ALIUM works","Dónde trabaja ALIUM"))}{tcards(L, [(None,a,b) for a,b in APPS])}</div></section>'
         body += dist_band(L)
         body += f'<section><div class="w">{sec_head(L, T("Frequently asked questions","Preguntas frecuentes"), T("What we are asked most","Lo que más nos preguntan"))}{faq(L)}</div></section>'
@@ -215,8 +223,8 @@ def page(L, slug):
     elif slug == "gvl":
         title = t("GVL Aluminum Overhead Cranes | ALIUM", "GVL Grúas viajeras de aluminio | ALIUM"); desc = t("Single and double girder, monorail, curved and telescopic aluminum cranes up to 2,000 kg.", "Grúas de aluminio monopuente, bipuente, monorriel, curvas y telescópicas hasta 2,000 kg.")
         body = hero(L, T("GVL line","Línea GVL"), T("Aluminum overhead cranes","Grúas viajeras de aluminio"), T("Single and double girder bridges, monorails and curved tracks up to 2,000 kg, built on PEA profiles.","Puentes monopuente y bipuente, monorrieles y rieles curvos hasta 2,000 kg, sobre perfiles PEA."), "support-structure.jpg", [(T("Request a quote","Cotizar"), href("contact",L), "btn-g")], True)
-        body += f'<section><div class="w">{sec_head(L, T("Configurations","Configuraciones"), T("Eight standard layouts","Ocho configuraciones estándar"))}{tcards(L, [(None,a,b) for a,b in CONFIGS], "g4")}</div></section>'
-        body += f'''<section class="bg2"><div class="w">{sec_head(L, T("Trolleys","Carros"), T("Trolleys by load","Carros por carga"))}{table(L, [T("Trolley","Carro"), T("Load","Carga"), T("Weight","Peso"), T("Use","Uso")], [
+        body += f'<section><div class="w">{sec_head(L, T("Configurations","Configuraciones"), T("Eight standard layouts","Ocho configuraciones estándar"))}{tcards(L, [(None,a,b,c) for a,b,c in CONFIGS], "g4")}</div></section>'
+        body += f'''<section class="bg2"><div class="w">{sec_head(L, T("Trolleys","Carros"), T("Trolleys by load","Carros por carga"))}{gallery(L,[(T("Cast trolley · 300 kg","Carro fundido · 300 kg"),"trolley-cast"),(T("Forged trolley · 600 kg","Carro forjado · 600 kg"),"trolley-forged"),(T("Tandem trolley · 1,200 kg","Carro tándem · 1,200 kg"),"trolley-tandem"),(T("Curved track trolley · 500 kg","Carro para riel curvo · 500 kg"),"trolley-curved")])}{table(L, [T("Trolley","Carro"), T("Load","Carga"), T("Weight","Peso"), T("Use","Uso")], [
             [T("Cast aluminum trolley","Carro de aluminio fundido"),"300 kg","1.8 kg",T("Bridge to runway; hoist","Puente a riel; polipasto")],
             [T("Forged aluminum trolley","Carro de aluminio forjado"),"600 kg","1.8 kg",T("Bridge to runway; hoist","Puente a riel; polipasto")],
             [T("Tandem trolley","Carro tándem"),"1,200 kg","6.7–7.3 kg",T("Hoist and bridge, heavy loads","Polipasto y puente, cargas pesadas")],
@@ -225,22 +233,22 @@ def page(L, slug):
             T("Above 500 kg the track uses two trolleys; XXL systems over 1,000 kg use four.","Arriba de 500 kg el riel lleva dos carros; los sistemas XXL de más de 1,000 kg llevan cuatro."))}</div></section>'''
         body += f'''<section><div class="w split"><div>{sec_head(L, T("Travel drive","Motorización"), T("Electric bridge and trolley drive","Traslación eléctrica de puente y carro"))}<div class="list">
 <div><b>{t("Power","Potencia")}</b><span>0.37 kW</span></div><div><b>{t("Voltage","Voltaje")}</b><span>220–690 V</span></div><div><b>{t("Travel speed","Velocidad")}</b><span>10 / 20 m/min, {t("variable","variable")}</span></div><div><b>{t("Maximum load","Carga máxima")}</b><span>2,000 kg</span></div><div><b>{t("Duty group","Grupo de trabajo")}</b><span>M5</span></div></div>
-<h3 style="margin-top:34px">{t("Curved track","Riel curvo")}</h3>{table(L,[T("Profile","Perfil"),T("Standard radius","Radio estándar"),T("Minimum radius","Radio mínimo")],[["S","2,000 mm","1,000 mm"],["M","2,000 mm","1,500 mm"],["L","2,000 mm","2,000 mm"]])}</div>
+<h3 style="margin-top:34px">{t("Curved track","Riel curvo")}</h3>{table(L,[T("Profile","Perfil"),T("Standard radius","Radio estándar"),T("Minimum radius","Radio mínimo")],[["S","2,000 mm","1,000 mm"],["M","2,000 mm","1,500 mm"],["L","2,000 mm","2,000 mm"]])}<div class="ci" style="margin-top:20px;max-width:360px"><img src="/img/cat/curved-track.jpg" alt="{t('Curved aluminum track section','Tramo de riel curvo de aluminio')}" loading="lazy" width="800" height="600"></div></div>
 <img src="/img/gvl-system.jpg" alt="{t('ALIUM single girder crane with electric hoist','Grúa monopuente ALIUM con polipasto eléctrico')}" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover"></div></section>'''
         body += f'<section class="bg2"><div class="w">{sec_head(L, T("Double girder and lifters","Bipuente y elevadores"), T("More height, more capacity","Más altura, más capacidad"))}' + tcards(L, [
-            (None, T("Double girder connector","Conector bipuente"), T("Fixes the distance between two bridge beams; adjustable from 105 to 260 mm profile heights.","Fija la distancia entre dos vigas puente; ajustable para perfiles de 105 a 260 mm.")),
-            (None, T("Double girder lifter","Elevador bipuente"), T("Raises both bridge beams to gain hook height; both lifters are equal size.","Eleva ambas vigas puente para ganar altura de gancho; los dos elevadores son iguales.")),
-            (None, T("Single girder lifter","Elevador monopuente"), T("Raises the bridge where clearance is limited; the trolley bottom stays level with the runway.","Eleva el puente donde la altura es limitada; el fondo del carro queda al nivel del riel."))]) + "</div></section>"
+            (None, T("Double girder connector","Conector bipuente"), T("Fixes the distance between two bridge beams; adjustable from 105 to 260 mm profile heights.","Fija la distancia entre dos vigas puente; ajustable para perfiles de 105 a 260 mm."), "double-girder-connector"),
+            (None, T("Double girder lifter","Elevador bipuente"), T("Raises both bridge beams to gain hook height; both lifters are equal size.","Eleva ambas vigas puente para ganar altura de gancho; los dos elevadores son iguales."), "double-girder-lifter"),
+            (None, T("Single girder lifter","Elevador monopuente"), T("Raises the bridge where clearance is limited; the trolley bottom stays level with the runway.","Eleva el puente donde la altura es limitada; el fondo del carro queda al nivel del riel."), "single-girder-lifter")]) + "</div></section>"
     elif slug == "pea":
         title = t("PEA Aluminum Crane Track Profiles | ALIUM", "PEA Perfiles de riel de aluminio | ALIUM"); desc = t("PEA aluminum track profiles S, M, L, XL and XXL from 250 to 2,000 kg, EN AW-6063 T6 anodized.", "Perfiles de riel PEA S, M, L, XL y XXL de 250 a 2,000 kg, aluminio EN AW-6063 T6 anodizado.")
         body = hero(L, T("PEA line","Línea PEA"), T("Aluminum crane track profiles","Perfiles de riel de aluminio"), T("Five profiles from 250 to 2,000 kg in EN AW-6063 T6 anodized aluminum, plus stiffening beam and suspensions.","Cinco perfiles de 250 a 2,000 kg en aluminio EN AW-6063 T6 anodizado, con viga de rigidez y suspensiones."), "og-alium-aluminum-overhead-crane.jpg", [(T("Request a quote","Cotizar"), href("contact",L), "btn-g")], True)
-        body += f'<section><div class="w">{sec_head(L, T("Profiles","Perfiles"), T("Five sizes, S to XXL","Cinco tamaños, de S a XXL"))}<div style="margin-top:28px">{profile_svg()}</div>'
+        body += f'<section><div class="w">{sec_head(L, T("Profiles","Perfiles"), T("Five sizes, S to XXL","Cinco tamaños, de S a XXL"))}{gallery(L,[(f"PEA {k}",f"pea-{k.lower()}") for k in ["S","M","L","XL","XXL"]],"g5")}'
         body += table(L, [T("Profile","Perfil"), T("Max. load","Carga máx."), T("Max. span at rated load","Claro máx. a carga nominal"), T("Height","Altura"), T("Weight","Peso"), "Iy / Iz (cm⁴)", "Wy / Wz (cm³)"],
                       [[f"<b>PEA {p[0]}</b>", f"{p[1]:,} kg", f"{p[2]} m", f"{p[3]} mm", f"{p[4]} kg/m", p[5], p[6]] for p in PROFILES],
                       T("Material: EN AW-6063 T6 aluminum, anodized. Span is the distance between suspension points (deflection limit 1/500).","Material: aluminio EN AW-6063 T6 anodizado. El claro es la distancia entre puntos de suspensión (límite de flecha 1/500).")) + "</div></section>"
         body += f'''<section class="bg2"><div class="w">{sec_head(L, T("Stiffening beam","Viga de rigidez"), T("Longer spans with the same profile","Claros mayores con el mismo perfil"), T("A 4.0 kg/m stiffening beam bolted on top of M, L, XL or XXL profiles increases span and capacity and reduces deflection. It is not used as a main beam on its own.","Una viga de rigidez de 4.0 kg/m atornillada sobre perfiles M, L, XL o XXL aumenta claro y capacidad y reduce la flecha. No se usa sola como viga principal."))}
-{table(L,[T("Profile + stiffening beam","Perfil + viga de rigidez"),"Iy / Iz (cm⁴)"],[["M","2,141 / 508"],["L","3,433 / 612"],["XL","5,210 / 695"],["XXL","9,353 / 1,031"]])}</div></section>'''
-        body += f'''<section><div class="w">{sec_head(L, T("Suspensions","Suspensiones"), T("Hang it from your structure","Cuélgalo de tu estructura"))}
+<div class="split" style="margin-top:28px;align-items:center"><div class="ci"><img src="/img/cat/pea-stiffening-beam.jpg" alt="{t('ALIUM stiffening beam profile','Perfil de viga de rigidez ALIUM')}" loading="lazy" width="800" height="600"></div><div>{table(L,[T("Profile + stiffening beam","Perfil + viga de rigidez"),"Iy / Iz (cm⁴)"],[["M","2,141 / 508"],["L","3,433 / 612"],["XL","5,210 / 695"],["XXL","9,353 / 1,031"]])}</div></div></div></section>'''
+        body += f'''<section><div class="w">{sec_head(L, T("Suspensions","Suspensiones"), T("Hang it from your structure","Cuélgalo de tu estructura"))}{gallery(L,[(T("Rigid suspension","Suspensión rígida"),"susp-rigid"),(T("Flexible suspension","Suspensión flexible"),"susp-flexible"),(T("Short rigid suspension","Suspensión rígida corta"),"susp-short"),(T("I-beam adapter","Adaptador a viga I"),"ibeam-adapter")])}
 {table(L,[T("Suspension","Suspensión"),T("Capacity","Capacidad"),T("Beam flange width","Ancho de patín"),T("Height adjustment","Ajuste de altura")],[
 [T("Rigid suspension","Suspensión rígida"),"2,000 kg","50–150 · 150–250 · 250–310 mm","85–255 mm"],
 [T("Flexible suspension (±40 mm swing)","Suspensión flexible (oscila ±40 mm)"),"2,000 kg","50–150 · 150–250 · 250–310 mm","85–255 mm"],
@@ -256,8 +264,8 @@ T("Special mountings are made on request for structures that do not match the st
 T("Height under arm and hoist height (420 or 560 mm) are made to order. Electrical equipment (power supply and buttons) is integrated in the column.","La altura bajo el brazo y la altura del polipasto (420 o 560 mm) se hacen a la medida. El equipo eléctrico (alimentación y botonera) va integrado en la columna."))}</div>
 <img src="/img/bcj-jib.jpg" alt="{t('ALIUM column jib crane','Grúa giratoria de columna ALIUM')}" loading="lazy" style="width:100%;max-height:520px;object-fit:contain;background:var(--bg2)"></div></section>'''
         body += f'''<section class="bg2"><div class="w">{sec_head(L, T("Light handling","Manejo ligero"), T("Tool tracks and lift arms","Rieles para herramienta y brazos de elevación"))}{tcards(L,[
-(None,T("Tool track 40 · 60 · 80","Riel para herramienta 40 · 60 · 80"),T("Compact profiles (moment of inertia 9.6, 28.5 and 59.5 cm⁴) for balancers and tools over assembly lines.","Perfiles compactos (momento de inercia 9.6, 28.5 y 59.5 cm⁴) para balanceadores y herramientas sobre líneas de ensamble.")),
-(None,T("Telescopic vertical lift","Elevador vertical telescópico"),T("Up to 250 kg, 400 N·m bending moment and 600 N·m torque; electric or manual.","Hasta 250 kg, momento flector de 400 N·m y par de 600 N·m; eléctrico o manual.")),
+(None,T("Tool track 40 · 60 · 80","Riel para herramienta 40 · 60 · 80"),T("Compact profiles (moment of inertia 9.6, 28.5 and 59.5 cm⁴) for balancers and tools over assembly lines.","Perfiles compactos (momento de inercia 9.6, 28.5 y 59.5 cm⁴) para balanceadores y herramientas sobre líneas de ensamble."), "tool-track"),
+(None,T("Telescopic vertical lift","Elevador vertical telescópico"),T("Up to 250 kg, 400 N·m bending moment and 600 N·m torque; electric or manual.","Hasta 250 kg, momento flector de 400 N·m y par de 600 N·m; eléctrico o manual."), "telescopic-lift"),
 (None,T("Mobile aluminum gantry","Pórtico móvil de aluminio"),T("Wheeled gantry for workshops, maintenance and mold changes.","Pórtico con ruedas para talleres, mantenimiento y cambio de moldes."))])}</div></section>'''
         body += f'<section><div class="w"><div class="grid g3"><img src="/img/gallery-jib-workstation.jpg" alt="{t("Jib crane at a packing workstation","Grúa giratoria en estación de empaque")}" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover"><img src="/img/gallery-jib-cnc-cell.jpg" alt="{t("Jib crane serving a CNC machine","Grúa giratoria sirviendo una máquina CNC")}" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover"><img src="/img/gallery-jib-machine-shop.jpg" alt="{t("Jib crane in a machine shop","Grúa giratoria en taller de maquinado")}" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover"></div></div></section>'
     elif slug == "accessories":
@@ -265,26 +273,26 @@ T("Height under arm and hoist height (420 or 560 mm) are made to order. Electric
         body = hero(L, T("Accessories","Accesorios"), T("Everything that completes the system","Todo lo que completa el sistema"), T("Stops, safety, power supply, drives and lifting points designed for PEA profiles.","Topes, seguridad, alimentación eléctrica, motorización y puntos de izaje diseñados para perfiles PEA."), "acc-gantry.jpg", [(T("Request a quote","Cotizar"), href("contact",L), "btn-g")], True)
         groups = [
             (T("Stops and safety","Topes y seguridad"), [
-                (None, T("Rectangular stop","Tope rectangular"), T("Adjustable with screws; positions the load anywhere on the track.","Ajustable con tornillos; posiciona la carga en cualquier punto del riel.")),
-                (None, T("End cylindrical stop","Tope cilíndrico de extremo"), T("Mandatory at each track end; prevents trolleys from leaving the track.","Obligatorio en cada extremo; evita que los carros salgan del riel.")),
-                (None, T("Hydraulic buffer and end stop","Amortiguador y tope hidráulico"), T("Absorbs impact at track ends and positions loads smoothly.","Absorbe el impacto en los extremos y posiciona la carga con suavidad.")),
-                (None, T("Secondary safety cables","Cables de seguridad secundaria"), T("Steel cables (up to Ø6 mm) between track, structure and hoist to prevent falls.","Cables de acero (hasta Ø6 mm) entre riel, estructura y polipasto para evitar caídas.")),
-                (None, T("Lifting piece","Pieza de izaje"), T("Fixed lifting point up to 600 kg; also connects jib arms.","Punto de izaje fijo hasta 600 kg; también conecta brazos giratorios.")),
-                (None, T("Expansion beam balancer","Balanceador de viga extensible"), T("Returns telescopic bridges automatically to position.","Regresa automáticamente los puentes telescópicos a su posición."))]),
+                (None, T("Rectangular stop","Tope rectangular"), T("Adjustable with screws; positions the load anywhere on the track.","Ajustable con tornillos; posiciona la carga en cualquier punto del riel."), "stop-rectangular"),
+                (None, T("End cylindrical stop","Tope cilíndrico de extremo"), T("Mandatory at each track end; prevents trolleys from leaving the track.","Obligatorio en cada extremo; evita que los carros salgan del riel."), "stop-end"),
+                (None, T("Hydraulic buffer and end stop","Amortiguador y tope hidráulico"), T("Absorbs impact at track ends and positions loads smoothly.","Absorbe el impacto en los extremos y posiciona la carga con suavidad."), "hydraulic-buffer"),
+                (None, T("Secondary safety cables","Cables de seguridad secundaria"), T("Steel cables (up to Ø6 mm) between track, structure and hoist to prevent falls.","Cables de acero (hasta Ø6 mm) entre riel, estructura y polipasto para evitar caídas."), "safety-cable"),
+                (None, T("Lifting piece","Pieza de izaje"), T("Fixed lifting point up to 600 kg; also connects jib arms.","Punto de izaje fijo hasta 600 kg; también conecta brazos giratorios."), "lifting-piece"),
+                (None, T("Expansion beam balancer","Balanceador de viga extensible"), T("Returns telescopic bridges automatically to position.","Regresa automáticamente los puentes telescópicos a su posición."), "beam-balancer")]),
             (T("Power supply","Alimentación eléctrica"), [
-                (None, T("Festoon cable trolleys","Carros portacables (festón)"), T("Plastic cable pulleys, end and head cable clamps and flat cable sliders for every profile.","Poleas portacables, abrazaderas de inicio y final y deslizadores planos para todos los perfiles.")),
-                (None, T("Energy chain","Cadena portacables"), T("For long travels with several cables or hoses.","Para recorridos largos con varios cables o mangueras.")),
-                (None, T("Air supply","Alimentación neumática"), T("Hose, wire and brackets for pneumatic hoists and tools.","Manguera, cable y soportes para polipastos y herramientas neumáticas.")),
-                (None, T("Enclosed conductor rail","Electroducto encapsulado"), T("Tubular sliding contact line mounted on the profile. Supplied with VOLT-X systems.","Línea de contacto deslizante montada en el perfil. Se suministra con sistemas VOLT-X.")),
-                (None, T("Electric travel drive","Motorización eléctrica"), T("0.37 kW, 220–690 V, 10/20 m/min variable, up to 2,000 kg, duty M5.","0.37 kW, 220–690 V, 10/20 m/min variable, hasta 2,000 kg, grupo M5.")),
-                (None, T("Special mountings","Soportes especiales"), T("Brackets made to order for non-standard structures.","Soportes a la medida para estructuras no estándar."))])]
+                (None, T("Festoon cable trolleys","Carros portacables (festón)"), T("Plastic cable pulleys, end and head cable clamps and flat cable sliders for every profile.","Poleas portacables, abrazaderas de inicio y final y deslizadores planos para todos los perfiles."), "festoon"),
+                (None, T("Energy chain","Cadena portacables"), T("For long travels with several cables or hoses.","Para recorridos largos con varios cables o mangueras."), "energy-chain"),
+                (None, T("Air supply","Alimentación neumática"), T("Hose, wire and brackets for pneumatic hoists and tools.","Manguera, cable y soportes para polipastos y herramientas neumáticas."), "air-supply"),
+                (None, T("Enclosed conductor rail","Electroducto encapsulado"), T("Tubular sliding contact line mounted on the profile. Supplied with VOLT-X systems.","Línea de contacto deslizante montada en el perfil. Se suministra con sistemas VOLT-X."), "conductor-rail"),
+                (None, T("Electric travel drive","Motorización eléctrica"), T("0.37 kW, 220–690 V, 10/20 m/min variable, up to 2,000 kg, duty M5.","0.37 kW, 220–690 V, 10/20 m/min variable, hasta 2,000 kg, grupo M5."), "travel-drive"),
+                (None, T("Special mountings","Soportes especiales"), T("Brackets made to order for non-standard structures.","Soportes a la medida para estructuras no estándar."), "special-mounting")])]
         body += "".join(f'<section class="{"bg2" if i else ""}"><div class="w">{sec_head(L, T("Accessories","Accesorios"), g)}{tcards(L, items)}</div></section>' for i, (g, items) in enumerate(groups))
         body += f'<section><div class="w band"><div><h2>VOLT-X</h2><p class="lead">{t("Electrification for overhead cranes from our sister brand.","Electrificación para grúas de nuestra marca hermana.")}</p></div><a class="btn btn-on" href="https://voltx.grp-x.com{"/es/" if L=="es" else "/"}">voltx.grp-x.com →</a></div></section>'
     elif slug == "selection-guide":
         title = t("Selection Guide | ALIUM aluminum cranes", "Guía de selección | Grúas de aluminio ALIUM"); desc = t("Choose the right ALIUM track profile by load and span, and see what we need to quote your system.", "Elige el perfil ALIUM correcto por carga y claro, y qué necesitamos para cotizar tu sistema.")
         body = hero(L, T("Selection guide","Guía de selección"), T("How to choose your system","Cómo elegir tu sistema"), T("Three steps: choose the profile, choose the configuration and send us your data.","Tres pasos: elige el perfil, elige la configuración y envíanos tus datos."), "gallery-jib-machine-shop.jpg", [], True)
         body += f'<section class="bg2"><div class="w">{sec_head(L, T("Step 1","Paso 1"), T("Choose the track profile","Elige el perfil de riel"))}{selector(L)}</div></section>'
-        body += f'<section><div class="w">{sec_head(L, T("Step 2","Paso 2"), T("Choose the configuration","Elige la configuración"))}{tcards(L, [(None,a,b) for a,b in CONFIGS], "g4")}</div></section>'
+        body += f'<section><div class="w">{sec_head(L, T("Step 2","Paso 2"), T("Choose the configuration","Elige la configuración"))}{tcards(L, [(None,a,b,c) for a,b,c in CONFIGS], "g4")}</div></section>'
         body += f'''<section class="bg2"><div class="w split"><div>{sec_head(L, T("Step 3","Paso 3"), T("Send us your data","Envíanos tus datos"))}<div class="list">
 <div><b>{t("Lifting capacity","Capacidad de carga")}</b><span>kg</span></div><div><b>{t("Runway (rail) length","Largo de riel de rodamiento")}</b><span>m</span></div><div><b>{t("Main beam (bridge) length","Largo de viga principal (puente)")}</b><span>m</span></div><div><b>{t("Hook height","Altura de gancho")}</b><span>m</span></div><div><b>{t("Power","Alimentación")}</b><span>{t("Electric or pneumatic","Eléctrica o neumática")}</span></div><div><b>{t("Structure","Estructura")}</b><span>{t("Existing beams or free-standing","Vigas existentes o autoportante")}</span></div></div>
 <div class="btns"><a class="btn btn-n" href="{href('contact',L)}">{t("Request a quote","Solicitar cotización")}</a></div></div><img src="/img/og-alium-aluminum-overhead-crane.jpg" alt="{t('ALIUM crane over a production line','Grúa ALIUM sobre línea de producción')}" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover"></div></section>'''
