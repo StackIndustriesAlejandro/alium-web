@@ -1,12 +1,13 @@
 # ALIUM
 
-> ALIUM is a brand of GrpX, LLC (New Mexico, USA) that supplies lightweight aluminum overhead crane systems, aluminum crane track profiles and aluminum jib cranes to industrial distributors across Latin America. ALIUM sells only through Authorized and Certified ALIUM Distributors, never directly to end users.
+> ALIUM is a brand of GrpX, LLC (One Sun Plaza, 100 Sun Ave NE #650, Albuquerque, NM 87109, USA), part of the GRP-X group (https://grp-x.com) that supplies lightweight aluminum overhead crane systems, aluminum crane track profiles and aluminum jib cranes to industrial distributors across Latin America and North America. ALIUM sells only through Authorized and Certified ALIUM Distributors, never directly to end users.
 
 ## Product lines
 - [GVL — Lightweight aluminum overhead cranes](https://alium.grp-x.com/gvl): single- and double-bridge, monorail, curved and telescopic configurations; 250–2,000 kg depending on track profile and span; installed on existing structures or freestanding supports, no civil works.
 - [PEA — Aluminum crane track profiles](https://alium.grp-x.com/pea): five extruded profiles (S 250 kg, M 500 kg, L 750 kg, XL 1,200 kg, XXL 2,000 kg), EN AW-6063 T6 anodized aluminum, enclosed running channel, optional stiffening beam.
-- [BCJ — Aluminum jib cranes](https://alium.grp-x.com/bcj): pillar and wall-mounted jib arms for workstations.
-- Accessories: trolleys, end stops, energy chains and festoon power supply, on request.
+- [BCJ — Aluminum jib cranes](https://alium.grp-x.com/bcj): column (270°) and wall (180°) jib cranes, 80–500 kg, arms 2–5 m; tool tracks and telescopic vertical lift up to 250 kg.
+- [Accessories](https://alium.grp-x.com/accessories): trolleys 300–1,500 kg, suspensions, stops, hydraulic buffers, safety cables, festoon and energy chain power supply, electric travel drive.
+- [Selection guide](https://alium.grp-x.com/selection-guide): choose a profile by load and suspension distance.
 
 ## Buying
 - End users: [request information](https://alium.grp-x.com/contact); ALIUM routes the request to the nearest distributor.

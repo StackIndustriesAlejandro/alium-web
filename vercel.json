@@ -4,11 +4,38 @@
   "headers": [
     {
       "source": "/img/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     },
     {
       "source": "/alium.css",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/why-alium",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/es/why-alium",
+      "destination": "/es/about",
+      "permanent": true
+    },
+    {
+      "source": "/products/:p(gvl|pea|bcj)",
+      "destination": "/:p",
+      "permanent": true
     }
   ]
 }
